@@ -1,0 +1,186 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+:root {
+    --primary-color: #00ffff; 
+    --dark-bg: #000000;
+    --card-bg: #121212;
+    --text-color: #ffffff;
+    --subtext-color: #a0a0a0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--dark-bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.slider-container {
+    width: 100%;
+    max-width: 1100px;
+    position: relative;
+    overflow: hidden;
+    padding: 0 50px; 
+}
+
+.slider-wrapper {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+}
+
+.profile-card {
+    flex: 0 0 calc(100% / 3 - 20px);
+    margin: 0 10px;
+    background-color: var(--card-bg);
+    border-radius: 20px;
+    border: 2px solid var(--primary-color);
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.4);
+    text-align: center;
+    padding: 20px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card-header {
+    background-color: var(--primary-color);
+    height: 100px;
+    border-radius: 15px 15px 0 0;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1;
+}
+
+.card-icons {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    color: var(--dark-bg);
+    z-index: 3;
+    cursor: pointer;
+}
+
+.card-body {
+    position: relative;
+    z-index: 2;
+    margin-top: 30px;
+}
+
+.profile-img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 5px solid var(--card-bg);
+    object-fit: cover;
+    margin-bottom: 15px;
+}
+
+.profile-name {
+    color: var(--text-color);
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.profile-title {
+    color: var(--subtext-color);
+    font-size: 1rem;
+    margin-bottom: 15px;
+}
+
+.profile-rating {
+    color: var(--primary-color);
+    font-size: 1.1rem;
+    margin-bottom: 25px;
+}
+
+.card-footer {
+    display: flex;
+    gap: 15px;
+    width: 100%;
+    margin-top: auto; 
+}
+
+.btn {
+    flex: 1;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 50px;
+    background-color: var(--primary-color);
+    color: var(--dark-bg);
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 10px rgba(0, 255, 255, 0.3);
+}
+
+.slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 255, 255, 0.2);
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10;
+    font-size: 1.2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.slider-btn:hover {
+     background-color: rgba(0, 255, 255, 0.4);
+}
+
+.prev-btn {
+    left: 0;
+}
+
+.next-btn {
+    right: 0;
+}
+
+
+@media (max-width: 992px) {
+    .profile-card {
+        flex: 0 0 calc(100% / 2 - 20px);
+    }
+}
+
+@media (max-width: 768px) {
+    .slider-container {
+        padding: 0 40px;
+    }
+    .profile-card {
+        flex: 0 0 calc(100% - 20px);
+    }
+    .slider-btn {
+        width: 40px;
+        height: 40px;
+    }
+    .prev-btn { left: -5px; }
+    .next-btn { right: -5px; }
+}
